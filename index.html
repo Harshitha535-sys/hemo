@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HemoDrop: connect blood donors with patients</title>
+<style>
+:root{--bg:#fbf7f4;--ink:#241618;--mut:#5e4b4e;--red:#a4161a;--red2:#7d0f13;--line:#e4d6d2;--card:#fff;--ok:#1b6b3a;--warn:#8a5a00}
+@media(prefers-color-scheme:dark){:root{--bg:#1c1213;--ink:#f6ecea;--mut:#c9b5b2;--red:#ff6b6f;--red2:#ff9a9d;--line:#4a3436;--card:#271a1c;--ok:#6fd38f;--warn:#f0c060}}
+*{box-sizing:border-box}body{margin:0;font:1.0625rem/1.6 Georgia,'Times New Roman',serif;background:var(--bg);color:var(--ink)}
+h1,h2,h3,button,label,nav,input,select,textarea,.tag{font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.1;margin:.2em 0}h2{margin-top:1.6em}
+a{color:var(--red)}:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;justify-content:space-between;padding:.8rem 1.2rem;border-bottom:1px solid var(--line)}
+header a.logo{font:700 1.4rem system-ui;text-decoration:none}nav{display:flex;flex-wrap:wrap;gap:.4rem 1rem}
+main{max-width:960px;margin:0 auto;padding:1rem 1.2rem 4rem}.hero{display:grid;gap:2rem;align-items:center;padding:1.5rem 0}
+@media(min-width:760px){.hero{grid-template-columns:1.3fr 1fr}}
+.btn,button{background:var(--red);color:#fff;border:0;border-radius:8px;padding:.7rem 1.1rem;font-size:1rem;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block;min-height:44px}
+@media(prefers-color-scheme:dark){.btn,button{color:#1c1213}}
+.btn.alt,button.alt{background:transparent;color:var(--red);border:2px solid var(--red)}button.sm{padding:.3rem .7rem;min-height:36px;font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem 1.2rem;margin:.8rem 0}
+.grid{display:grid;gap:1rem}@media(min-width:700px){.grid.c3{grid-template-columns:repeat(3,1fr)}.grid.c2{grid-template-columns:1fr 1fr}}
+label{display:block;font-weight:600;margin:.8rem 0 .2rem}input,select,textarea{width:100%;padding:.65rem;font-size:1rem;border:1px solid var(--mut);border-radius:6px;background:var(--card);color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}.tag{display:inline-block;padding:.1rem .6rem;border-radius:99px;border:1px solid var(--line);font-size:.85rem}
+.pending{color:var(--warn)}.approved,.accepted{color:var(--ok)}.rejected,.blocked,.suspended,.critical{color:var(--red)}
+#msg{position:sticky;top:0;z-index:5}.note{padding:.7rem 1rem;border-radius:8px;border:1px solid var(--line);background:var(--card);margin:.6rem 0}.note.err{border-color:var(--red)}.note.good{border-color:var(--ok)}
+.chat{height:340px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:.6rem;background:var(--card)}
+.b{max-width:80%;margin:.3rem 0;padding:.4rem .7rem;border-radius:10px;background:var(--line)}.b.me{margin-left:auto;background:var(--red);color:#fff}
+@media(prefers-color-scheme:dark){.b.me{color:#1c1213}}.b small{display:block;opacity:.75;font-size:.72rem}
+table{width:100%;border-collapse:collapse;font:.9rem system-ui}td,th{text-align:left;padding:.4rem;border-bottom:1px solid var(--line);vertical-align:top}.scroll{overflow-x:auto}
+small.f{color:var(--mut)}@media(prefers-reduced-motion:no-preference){.drop{animation:f 4s ease-in-out infinite}@keyframes f{50%{transform:translateY(-8px)}}}
+</style></head><body>
+<header><a class="logo" href="#/home">HemoDrop</a><nav id="nav" aria-label="Main"></nav></header>
+<div id="msg" role="status" aria-live="polite"></div><main id="app" tabindex="-1"></main>
+<script src="app.js"></script></body></html>
